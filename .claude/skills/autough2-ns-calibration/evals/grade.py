@@ -38,12 +38,13 @@ if a.make_manifest:
     print('wrote', a.make_manifest); sys.exit(0)
 
 ev = next(e for e in json.load(open(os.path.join(HERE, 'evals.json')))['evals'] if e['id'] == a.eval_id)
+CHECKS = ev.get('assertions') or ev.get('expectations')
 OUT = os.path.abspath(a.out)
 res = []
 
 
 def add(passed, evidence):
-    res.append(dict(text=ev['expectations'][len(res)], passed=bool(passed), evidence=evidence))
+    res.append(dict(text=CHECKS[len(res)], passed=bool(passed), evidence=evidence))
 
 
 def read(name):
