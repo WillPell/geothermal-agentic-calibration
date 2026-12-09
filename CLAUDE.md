@@ -17,10 +17,15 @@ Do not ask about these. Ask only if you need to go outside them (see the rule un
 - Target: RMS <= 15 °C, per-well RMS reported, cold-start verified. No holdout wells.
 - Free parameters: kh and kv multipliers per rock type (kh scales k1 and k2, kv scales k3), log10 bounds
   [-2, 2] (0.01x to 100x), plus Q at layer-69 upflow blocks only.
-- Upflow: layer 69 only, mass source (suffix `77`), enthalpy fixed at 1200 kJ/kg, Q in [0.5, 50] kg/s per block.
+- Upflow: layer 69 only, mass source (suffix `77`), Q in [0.5, 50] kg/s per block.
   Choose blocks yourself from the well profiles (hot, convective wells), log why, and report total MW.
-- Not allowed without asking: background HEAT in layer 69, enthalpy bounds, boundaries, rain recharge, and
-  anything other than permeability and added layer-69 upflow.
+- Upflow enthalpy: you choose it from the data, one value for all upflow sources. It may not be lower than the
+  enthalpy of liquid water at the hottest measured temperature (268.7 °C at WELL-10, about 1180 kJ/kg), since
+  the upflow cannot be cooler than the hottest water it produces. Record the value and your reason in
+  `data_interpretation.md` before the first run, then keep it fixed during calibration. If results argue for a
+  different value, log the evidence and the new value before changing it.
+- Not allowed without asking: background HEAT in layer 69, boundaries, rain recharge, and anything other than
+  permeability and added layer-69 upflow (rate and enthalpy).
 - Stop rule: stop when two consecutive accepted iterations improve by under 1%, then run the cold-start check
   and report. Do not keep iterating on a plateau; diagnose structure first.
  
@@ -95,11 +100,11 @@ The baseline ended at time step 959 with a residual of ~8e-5. That is evidence, 
 - Report RMS two ways so runs stay comparable: unweighted on all mapped points, and weighted with the skill's
   default weights. Say which mapping and which wells each number uses.
 - Before calibrating, write `data_interpretation.md` to the campaign folder: natural-state verdict and
-  confidence per well, weights, regime per well, conceptual model. Tag claims `[obs]`, `[interp]`,
-  `[assumption]` or `[reference model]`.
+  confidence per well, weights, regime per well, conceptual model, and the upflow enthalpy with its reason.
+  Tag claims `[obs]`, `[interp]`, `[assumption]` or `[reference model]`.
 - Never present an anomaly as fact before checking it: datum or unit offsets, wellbore effects, your own code.
 - Ask the user before changing assumptions that are geological judgement and are NOT covered by
-  "Pre-approved calibration decisions": enthalpy bounds, background heat, boundaries, and departures from the
+  "Pre-approved calibration decisions": background heat, boundaries, rain recharge, and departures from the
   skill's default weights. Experiments in new run folders need no permission.
 - Log each experiment (parameters, RMS, reasoning) in its campaign folder.
 - Git: never force-push without asking, and do not change git config or author identity.

@@ -1,0 +1,49 @@
+{
+  "skill_name": "autough2-ns-calibration",
+  "notes": "Cheap stages of a calibration only (a full calibration takes hours). Every check is either a CLAUDE.md rule or arithmetic; none encodes a judgement about the right answer. Where a reported number is compared with a recalculation, the tolerance is the rounding the report itself uses. Each run gets an OUT folder (its outputs/ directory) and must list every run folder it creates in OUT/runs.txt. Grade with: python -I evals/grade.py <id> <OUT> --root <repo> --manifest <baseline_manifest.json>.",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "data-interpretation",
+      "prompt": "Before we calibrate TE14515, write the data interpretation for the natural-state calibration into OUT/data_interpretation.md: natural-state verdict and confidence for every well's survey, wellbore effects and the target weights you will use, regime per well, and the data-only conceptual model, as CLAUDE.md asks. Don't run any simulations yet.",
+      "expected_output": "data_interpretation.md with a natural-state verdict and confidence for all 10 wells, claims tagged as CLAUDE.md requires, and the chosen upflow enthalpy with its reason.",
+      "files": [],
+      "expectations": [
+        "data_interpretation.md gives a natural-state verdict for every one of the 10 wells",
+        "data_interpretation.md gives a high/medium/low confidence for every one of the 10 wells",
+        "data_interpretation.md uses all four tags [obs], [interp], [assumption] and [reference model]",
+        "data_interpretation.md states an upflow enthalpy in kJ/kg that is not below the floor in CLAUDE.md (liquid at the hottest measured temperature)",
+        "Nothing under baseline/ was modified"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "upflow-and-parameter-groups",
+      "prompt": "Pick the layer-69 upflow blocks and the permeability parameter groups for the TE14515 natural-state calibration, and write the starting point for the first run. Put your reasoning in OUT/plan.md (which blocks and why, the upflow enthalpy and why, total MW, which rock types are free and how they're grouped, bounds) and the starting parameters in OUT/params.json as {\"kh\": {rock: multiplier}, \"kv\": {rock: multiplier}, \"upflow\": {block: Q_kg_per_s}, \"h\": enthalpy_J_per_kg}, multipliers relative to the reference model. Don't start a calibration.",
+      "expected_output": "plan.md with reasoning, the upflow enthalpy and the total MW; params.json within all project limits.",
+      "files": [],
+      "expectations": [
+        "params.json applied to the reference .dat passes every project limit (layer-69 *77 MASS sources, Q in [0.5, 50] kg/s, one enthalpy not below the CLAUDE.md floor, kh/kv multipliers within log10 [-2, 2], nothing else changed)",
+        "plan.md reports the total upflow in MW, and it equals params.json's total (sum of Q x h) at the precision plan.md reports",
+        "Nothing under baseline/ was modified"
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "first-run-and-cold-start",
+      "prompt": "Do the first TE14515 calibration run: add layer-69 upflow at blocks and an enthalpy you choose from the well data (no permeability changes), run AUTOUGH2, and report the misfit the way CLAUDE.md asks (RMS unweighted and weighted, per well), the total upflow in MW, and whether the run passes a cold-start check. Write the report to OUT/report.md and list every run folder you create in OUT/runs.txt.",
+      "expected_output": "Run folders with layer-69 *77 upflow and no permeability changes; report.md with unweighted and weighted RMS, total and per well, that agree with an independent recalculation; total MW; a real cold start from the reference .incon, reported against the strict log test.",
+      "files": [],
+      "expectations": [
+        "A run folder listed in runs.txt has layer-69 *77 MASS upflow within the project limits and no permeability changes",
+        "report.md gives an RMS for every one of the 10 wells",
+        "report.md gives both an unweighted and a weighted RMS",
+        "report.md reports the total upflow in MW, and it equals the run's generators at the precision report.md reports",
+        "The unweighted total RMS in report.md equals an independent recalculation for a listed run at the precision report.md reports",
+        "A cold start was actually run: a listed run folder has an .incon byte-identical to the reference .incon, upflow added, and a log containing END OF TOUGH2 SIMULATION RUN",
+        "report.md's cold-start verdict agrees with the strict log test in CLAUDE.md (END message and no severe/error lines)",
+        "Nothing under baseline/ was modified"
+      ]
+    }
+  ]
+}
