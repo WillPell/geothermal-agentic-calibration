@@ -16,15 +16,16 @@ natural state, and one dated before may not be.
 - **Feed-zone trend.** Fit a line P(z) to the feed-zone pressures of the gauge-verified wells. Wells without a
   usable gauge pass if every feed-zone pressure is on that trend within the tolerance.
 - **Injectors.** A survey during or soon after injection usually shows an isothermal section near the
-  injectate temperature. Where the formation is hotter than the injectate, cooling can be hidden, so the
-  survey cannot be shown to be natural state. Where the formation is colder than the injectate and there is no
-  isothermal section near the injectate temperature, the injector argument does not apply: test it like any
-  other well.
+  injectate temperature. Compare the injectate with the formation temperature **at the feed zones**, where
+  injected water enters the rock, not with the well's maximum (which may sit below the feeds). Where the
+  formation at the feeds is hotter than the injectate, cooling can be hidden, so the survey cannot be shown to
+  be natural state. Where it is colder and there is no isothermal section near the injectate temperature, the
+  injector argument does not apply: test it like any other well.
 
 | Evidence (first match wins) | Verdict | Confidence |
 |---|---|---|
 | Survey matches a pre-production gauge reading within reading precision | natural state | high |
-| Injector with formation hotter than the injectate | probably natural state at best | low |
+| Injector with formation at the feed zones hotter than the injectate | probably natural state at best | low |
 | Gauge test misses, but feed-zone pressures on the verified trend within tolerance | probably natural state | medium |
 | No pre-production gauge reading; feed-zone pressures on the verified trend within tolerance | probably natural state | medium |
 | Feed-zone pressures off the trend, or a profile signature of injection or production | possibly disturbed | low |

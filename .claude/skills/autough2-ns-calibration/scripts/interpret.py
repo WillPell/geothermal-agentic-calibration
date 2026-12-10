@@ -172,20 +172,24 @@ for w, ws in W.items():
     T_inj = t_from_liquid_h(h_inj) if h_inj else None
     feeds_w = [f for f in fz if f['well'] == w]
     on = [f['on'] for f in feeds_w if f['on'] is not None]
-    hotter = T_inj is not None and ws['Tmax'] > T_inj
+    # injectate enters the formation at the feed zones, so compare it with the survey temperature there
+    # (the hottest feed); fall back to the well's Tmax only if the well has no feed-zone temperature
+    feedT = [f['T'] for f in feeds_w if f['T'] == f['T']]
+    T_form, where = (max(feedT), 'feed-zone') if feedT else (ws['Tmax'], 'Tmax (no feed-zone T)')
+    hotter = T_inj is not None and T_form > T_inj
     if g and g['hit']:
         v, c, why = 'natural state', 'high', 'survey matches first pre-production gauge (%+.2f bar)' % g['diff']
     elif T_inj is not None and hotter:
         v, c, why = 'probably natural state at best', 'low', \
-            'injector: formation Tmax %.0f C hotter than injectate ~%.0f C (%.0f kJ/kg), cooling could be hidden' \
-            % (ws['Tmax'], T_inj, h_inj)
+            'injector: formation %s T %.0f C hotter than injectate ~%.0f C (%.0f kJ/kg), cooling could be hidden' \
+            % (where, T_form, T_inj, h_inj)
     elif on and all(on):
         v, c = 'probably natural state', 'medium'
         why = ('gauge misses (%+.2f bar) but ' % g['diff'] if g and g['preprod'] else
                'gauge starts after production; ' if g else 'no gauge; ') + 'all feeds on the verified trend'
         if T_inj is not None:
-            why += '; injector with formation colder than injectate (~%.0f C) - check for an injectate-temperature ' \
-                   'isothermal section' % T_inj
+            why += '; injector with formation %s T %.0f C colder than injectate (~%.0f C) - check for an ' \
+                   'injectate-temperature isothermal section' % (where, T_form, T_inj)
     elif on:
         v, c, why = 'possibly disturbed', 'low', 'feed-zone pressure off the trend (%s)' % ', '.join(
             '%+.1f bar at %g' % (f['resid'], f['z']) for f in feeds_w if f['on'] is False)
@@ -194,7 +198,7 @@ for w, ws in W.items():
     res[w] = dict(verdict=v, confidence=c, evidence=why, regime=ws['regime'], Tmax=ws['Tmax'],
                   max_inversion=ws['inv'], min_boiling_margin=ws['minbm'], casing_shoe=ws['shoe'],
                   wellhead=ws['whz'], isothermal_open_hole=ws['iso'], feeds=ws['feeds'],
-                  gauge=g, injectate_T=T_inj)
+                  gauge=g, injectate_T=T_inj, formation_T_vs_injectate=T_form if T_inj is not None else None)
     P('%-8s %-32s %-6s %s' % (w, v, c, why))
 confs = {r['confidence'] for r in res.values()}
 if len(confs) == 1:

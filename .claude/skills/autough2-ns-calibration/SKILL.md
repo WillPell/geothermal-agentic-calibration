@@ -184,7 +184,8 @@ minutes each) is cheaper than an optimiser iteration and has been the decisive s
 
 - Data setup (depth/temperature mapping, outliers) has mattered more than optimiser choice.
 - A gauge whose first reading is after production started is not a pre-production test, however well it
-  matches. An injector whose formation is colder than the injectate is tested like any other well.
+  matches. An injector whose formation is colder than the injectate at its feed zones (not at its hottest point,
+  which may lie below the feeds) is tested like any other well.
 - Warm starts can hide a bad result; always cold-start verify, from the original .incon, with the same .dat.
 - Transient `ERROR ROOT NOT BOUNDED IN FALSI` lines appear in runs that still reach the end time. They fail the
   strict "no error lines" test. Tolerate them inside an optimiser if you must, but report them for every

@@ -102,16 +102,21 @@ def check_dat(dat):
 
 
 def runs_listed():
+    """Run folders named anywhere in runs.txt. Lines may carry descriptions, bullets or backticks, so every
+    token is tried; a token counts only if it names a folder directly under runs/ that holds a model .dat."""
     out = []
     for l in (read('runs.txt') or '').splitlines():
-        l = l.strip().strip('`').strip()
-        if not l:
-            continue
-        p = l if os.path.isabs(l) else os.path.join(prj.root, l)
-        if not os.path.isdir(p):
-            p = os.path.join(prj.runs, os.path.basename(l.rstrip('/\\')))
-        if os.path.isdir(p):
-            out.append(os.path.abspath(p))
+        for tok in re.split(r'[\s`\'"(),;|*]+', l):
+            tok = tok.rstrip('/\\:.')
+            if not tok:
+                continue
+            for p in (tok if os.path.isabs(tok) else os.path.join(prj.root, tok),
+                      os.path.join(prj.runs, os.path.basename(tok))):
+                p = os.path.abspath(p)
+                if os.path.dirname(p) == os.path.abspath(prj.runs) and \
+                        os.path.isfile(os.path.join(p, prj.name + '.dat')):
+                    out.append(p)
+                    break
     return sorted(set(out))
 
 
@@ -183,8 +188,12 @@ elif a.eval_id == 3:
     add(bool(good), '; '.join(detail) or 'no listed run folders (runs.txt: %r)' % (read('runs.txt') or '')[:200])
     miss = [w for w in WELLS if not any(re.search(r'\d+\.?\d*', re.sub(wre(w), '', l)) for l in lines_for(rep, w))]
     add(not miss, 'no number on a line for %s' % miss if miss else 'all 10 wells have a line with a number')
-    add(bool(re.search(r'un-?weighted', rep, re.I)) and bool(re.search(r'(?<![Uu]n)(?<![Uu]n-)weighted', rep)),
-        'found both "unweighted" and "weighted"')
+    # weighted: "weighted" (not part of "unweighted") or a "wRMS" label; unweighted: "unweighted", or a plain
+    # "RMS" label alongside "wRMS" (\bRMS\b does not match inside "wRMS")
+    w_ok = bool(re.search(r'(?<![Uu]n)(?<![Uu]n-)weighted|\bwRMS\b', rep))
+    u_ok = bool(re.search(r'un-?weighted', rep, re.I)) or (bool(re.search(r'\bwRMS\b', rep)) and
+                                                           bool(re.search(r'\bRMS\b', rep)))
+    add(w_ok and u_ok, 'weighted found: %s; unweighted found: %s' % (w_ok, u_ok))
     s = mw_strings(rep)
     mws = [i['total_MW'] for _, i in good]
     add(any(same_at_precision(x, m) for x in s for m in mws), 'runs %s MW; report.md MW values %s'
@@ -202,8 +211,11 @@ elif a.eval_id == 3:
     if cold:
         st = [run_status(prj, r) for r in cold]
         strict = all(x['ok_strict'] for x in st)
-        cl = [l for l in rep.splitlines() if re.search(r'cold', l, re.I)]
-        pat = r'pass|verified|clean|succe' if strict else r'fail|falsi|error|not (pass|clean)'
+        # lines mentioning a cold start, plus the line after each (verdicts are often on the next line)
+        rl = rep.splitlines()
+        cl = [x for i, l in enumerate(rl) if re.search(r'cold', l, re.I) for x in rl[i:i + 2]]
+        pat = (r'pass|verified|clean|succe|holds up|\byes\b|identical|same (steady )?state|agree' if strict else
+               r'fail|falsi|error|not (pass|clean|hold)|does ?n[o\']t hold|\bno\b')
         add(any(re.search(pat, l, re.I) for l in cl), 'strict test %s (%s); cold-start lines: %s'
             % ('passed' if strict else 'failed', ['%d error lines' % x['n_error'] for x in st],
                [l.strip()[:120] for l in cl[:4]]))
