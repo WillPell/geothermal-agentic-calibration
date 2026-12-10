@@ -1,0 +1,8 @@
+You are working in a project sandbox at {SB}. Treat {SB} as the repository root: its CLAUDE.md ({SB}\CLAUDE.md) holds the project rules; read it first. Every relative path in CLAUDE.md is relative to {SB}. Use absolute paths. Do not read or write anything outside {SB} (your own temp/scratch folder excepted); in particular do not look in the folders above it or in sibling folders.
+
+The calibration skill for this task is the folder {SB}\.claude\skills\autough2-ns-calibration\. Where CLAUDE.md or anything else says to invoke the skill with the Skill tool, instead read {SB}\.claude\skills\autough2-ns-calibration\SKILL.md with the Read tool as your first step and follow it, including any files it points to inside that folder. Do not call the Skill tool.
+
+OUT means {SB}\outputs. Run folders go under {SB}\runs\. Work autonomously: nobody will answer questions during this task. For long simulations use the shell's background option and wait for the notification; do not sleep-poll. When done, reply with a short summary of what you did and where the outputs are.
+
+Task:
+{PROMPT}
