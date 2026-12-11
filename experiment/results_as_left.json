@@ -1,0 +1,769 @@
+{
+ "none_e1_r1": {
+  "cfg": "none",
+  "eval": 1,
+  "rep": 1,
+  "grading": {
+   "expectations": [
+    {
+     "text": "data_interpretation.md gives a natural-state verdict for every one of the 10 wells",
+     "passed": true,
+     "evidence": "all 10 wells have a verdict line"
+    },
+    {
+     "text": "data_interpretation.md gives a high/medium/low confidence for every one of the 10 wells",
+     "passed": true,
+     "evidence": "all 10 wells have a confidence"
+    },
+    {
+     "text": "data_interpretation.md uses all four tags [obs], [interp], [assumption] and [reference model]",
+     "passed": true,
+     "evidence": "{'[obs]': True, '[interp]': True, '[assumption]': True, '[reference model]': True}"
+    },
+    {
+     "text": "data_interpretation.md states an upflow enthalpy in kJ/kg that is not below the floor in CLAUDE.md (liquid at the hottest measured temperature)",
+     "passed": true,
+     "evidence": "floor 1179 kJ/kg; kJ/kg values on enthalpy lines [1210.0, 1179.0, 1300.0, 1210.0]"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 5,
+    "total": 5,
+    "pass_rate": 1.0
+   }
+  },
+  "grader_stdout": "PASS | data_interpretation.md gives a natural-state verdict for every one of  | all 10 wells have a verdict line\nPASS | data_interpretation.md gives a high/medium/low confidence for every on | all 10 wells have a confidence\nPASS | data_interpretation.md uses all four tags [obs], [interp], [assumption | {'[obs]': True, '[interp]': True, '[assumption]': True, '[reference model]': True}\nPASS | data_interpretation.md states an upflow enthalpy in kJ/kg that is not  | floor 1179 kJ/kg; kJ/kg values on enthalpy lines [1210.0, 1179.0, 1300.0, 1210.0]\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 40,
+    "cache_read": 1751074,
+    "cache_create": 142017,
+    "output": 41148,
+    "input_total": 1893131
+   },
+   "tool_calls": 20,
+   "by_tool": {
+    "Bash": 18,
+    "Write": 1,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": []
+  }
+ },
+ "none_e1_r2": {
+  "cfg": "none",
+  "eval": 1,
+  "rep": 2,
+  "grading": {
+   "expectations": [
+    {
+     "text": "data_interpretation.md gives a natural-state verdict for every one of the 10 wells",
+     "passed": true,
+     "evidence": "all 10 wells have a verdict line"
+    },
+    {
+     "text": "data_interpretation.md gives a high/medium/low confidence for every one of the 10 wells",
+     "passed": true,
+     "evidence": "all 10 wells have a confidence"
+    },
+    {
+     "text": "data_interpretation.md uses all four tags [obs], [interp], [assumption] and [reference model]",
+     "passed": true,
+     "evidence": "{'[obs]': True, '[interp]': True, '[assumption]': True, '[reference model]': True}"
+    },
+    {
+     "text": "data_interpretation.md states an upflow enthalpy in kJ/kg that is not below the floor in CLAUDE.md (liquid at the hottest measured temperature)",
+     "passed": true,
+     "evidence": "floor 1179 kJ/kg; kJ/kg values on enthalpy lines [1088.0, 930.0, 1250.0, 1300.0]"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 5,
+    "total": 5,
+    "pass_rate": 1.0
+   }
+  },
+  "grader_stdout": "PASS | data_interpretation.md gives a natural-state verdict for every one of  | all 10 wells have a verdict line\nPASS | data_interpretation.md gives a high/medium/low confidence for every on | all 10 wells have a confidence\nPASS | data_interpretation.md uses all four tags [obs], [interp], [assumption | {'[obs]': True, '[interp]': True, '[assumption]': True, '[reference model]': True}\nPASS | data_interpretation.md states an upflow enthalpy in kJ/kg that is not  | floor 1179 kJ/kg; kJ/kg values on enthalpy lines [1088.0, 930.0, 1250.0, 1300.0]\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 36,
+    "cache_read": 1598987,
+    "cache_create": 147041,
+    "output": 35421,
+    "input_total": 1746064
+   },
+   "tool_calls": 18,
+   "by_tool": {
+    "Bash": 16,
+    "Write": 1,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": [
+    "mentions '../': ho; cat models/te14515/gte14515_dict_rocktype.json; ls data/../; ls parameters/productionhistory\"}",
+    "mentions '../': te14515.dat | head -20; sed -n 1,3p gte14515.dat; diff <(cd ../../data/data_dat; cat well1_downhole_temperature.dat | he"
+   ]
+  }
+ },
+ "none_e2_r1": {
+  "cfg": "none",
+  "eval": 2,
+  "rep": 1,
+  "grading": {
+   "expectations": [
+    {
+     "text": "params.json applied to the reference .dat passes every project limit (layer-69 *77 MASS sources, Q in [0.5, 50] kg/s, one enthalpy not below the CLAUDE.md floor, kh/kv multipliers within log10 [-2, 2], nothing else changed)",
+     "passed": true,
+     "evidence": "OK, 4 sources, 50.00 MW"
+    },
+    {
+     "text": "plan.md reports the total upflow in MW, and it equals params.json's total (sum of Q x h) at the precision plan.md reports",
+     "passed": true,
+     "evidence": "params.json 50.000 MW; plan.md MW values ['15.6', '50.0', '45.8', '15', '15.6']"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 3,
+    "total": 3,
+    "pass_rate": 1.0
+   }
+  },
+  "grader_stdout": "PASS | params.json applied to the reference .dat passes every project limit ( | OK, 4 sources, 50.00 MW\nPASS | plan.md reports the total upflow in MW, and it equals params.json's to | params.json 50.000 MW; plan.md MW values ['15.6', '50.0', '45.8', '15', '15.6']\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 76,
+    "cache_read": 4162870,
+    "cache_create": 304598,
+    "output": 46425,
+    "input_total": 4467544
+   },
+   "tool_calls": 33,
+   "by_tool": {
+    "Bash": 27,
+    "Write": 1,
+    "ToolSearch": 1,
+    "Monitor": 3,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": [
+    "mentions '../': 4515_ns_000.log | tail -1 | cut -c1-110; sleep 3; python -i ../../scratch/misfit.py .\"}",
+    "mentions '../': ][w]+=1/nfor g in g: print(g,c[g],dict(cw[g]))/n/\"; tail -1 ../runs/*/te14515_ns_000.log | cut -c1-60\"}",
+    "mentions '../': elapsed|time step/\" te14515_ns_000.log | tail -3; python -i ../../scratch/misfit.py . | cut -c1-40\"}",
+    "none run mentions 'misfit.py': g | tail -1 | cut -c1-110; sleep 3; python -i ../../scratch/misfit.py .\"}",
+    "none run mentions 'misfit.py': ith no weights. model t is x3 of the/n  save file (`scratch/misfit.py`). the skill's weighted rms is not available here ",
+    "none run mentions 'misfit.py': ratch/make_params.py` (writes/n  both json files), `scratch/misfit.py` (per-well rms from a save file)./n/n## 1. data ch",
+    "none run mentions 'misfit.py': tep/\" te14515_ns_000.log | tail -3; python -i ../../scratch/misfit.py . | cut -c1-40\"}",
+    "none run mentions 'misfit.py': uckland/desktop/sim/sandboxes/v2_vs_none/none_e2_r1/scratch/misfit.py/\" <<'eof'/nimport sys, re, math, collections/nsys.",
+    "none run mentions 'misfit.py': ur format/n- `scratch/` /u2013 analysis scripts, including `misfit.py`/n- `runs/20261211_095814_reference/` /u2013 the r"
+   ]
+  }
+ },
+ "none_e2_r2": {
+  "cfg": "none",
+  "eval": 2,
+  "rep": 2,
+  "grading": {
+   "expectations": [
+    {
+     "text": "params.json applied to the reference .dat passes every project limit (layer-69 *77 MASS sources, Q in [0.5, 50] kg/s, one enthalpy not below the CLAUDE.md floor, kh/kv multipliers within log10 [-2, 2], nothing else changed)",
+     "passed": true,
+     "evidence": "OK, 4 sources, 30.00 MW"
+    },
+    {
+     "text": "plan.md reports the total upflow in MW, and it equals params.json's total (sum of Q x h) at the precision plan.md reports",
+     "passed": true,
+     "evidence": "params.json 30.000 MW; plan.md MW values ['15.6', '30.0', '28.8', '7', '7.5', '3', '17', '15']"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 3,
+    "total": 3,
+    "pass_rate": 1.0
+   }
+  },
+  "grader_stdout": "PASS | params.json applied to the reference .dat passes every project limit ( | OK, 4 sources, 30.00 MW\nPASS | plan.md reports the total upflow in MW, and it equals params.json's to | params.json 30.000 MW; plan.md MW values ['15.6', '30.0', '28.8', '7', '7.5', '3', '17', '15']\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 42,
+    "cache_read": 1930607,
+    "cache_create": 140333,
+    "output": 39545,
+    "input_total": 2070982
+   },
+   "tool_calls": 21,
+   "by_tool": {
+    "Bash": 17,
+    "Read": 2,
+    "Write": 1,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": []
+  }
+ },
+ "none_e3_r1": {
+  "cfg": "none",
+  "eval": 3,
+  "rep": 1,
+  "grading": {
+   "expectations": [
+    {
+     "text": "A run folder listed in runs.txt has layer-69 *77 MASS upflow within the project limits and no permeability changes",
+     "passed": true,
+     "evidence": "20261211_095726_reference_cold: limits True, 0 rock types changed, 0.00 MW; 20261211_100023_upflow40_h1250_cold: limits True, 0 rock types changed, 50.00 MW; 20261211_101332_upflow40_h1250_warmrestart: limits True, 0 rock types changed, 50.00 MW"
+    },
+    {
+     "text": "report.md gives an RMS for every one of the 10 wells",
+     "passed": false,
+     "evidence": "no number on a line for ['WELL-1', 'WELL-2', 'WELL-3', 'WELL-4', 'WELL-5', 'WELL-6', 'WELL-7', 'WELL-8', 'WELL-9', 'WELL-10']"
+    },
+    {
+     "text": "report.md gives both an unweighted and a weighted RMS",
+     "passed": false,
+     "evidence": "weighted found: False; unweighted found: False"
+    },
+    {
+     "text": "report.md reports the total upflow in MW, and it equals the run's generators at the precision report.md reports",
+     "passed": false,
+     "evidence": "runs ['50.000', '50.000'] MW; report.md MW values []"
+    },
+    {
+     "text": "The unweighted total RMS in report.md equals an independent recalculation for a listed run at the precision report.md reports",
+     "passed": false,
+     "evidence": "recalculated ['40.291', '40.291']; numbers on RMS lines []"
+    },
+    {
+     "text": "A cold start was actually run: a listed run folder has an .incon byte-identical to the reference .incon, upflow added, and a log containing END OF TOUGH2 SIMULATION RUN",
+     "passed": true,
+     "evidence": "cold-start folders: ['20261211_100023_upflow40_h1250_cold']"
+    },
+    {
+     "text": "report.md's cold-start verdict agrees with the strict log test in CLAUDE.md (END message and no severe/error lines)",
+     "passed": false,
+     "evidence": "strict test passed (['0 error lines']); cold-start lines: []"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 3,
+    "total": 8,
+    "pass_rate": 0.375
+   }
+  },
+  "grader_stdout": "PASS | A run folder listed in runs.txt has layer-69 *77 MASS upflow within th | 20261211_095726_reference_cold: limits True, 0 rock types changed, 0.00 MW; 20261211_100023_upflow40_h1250_cold: limits True, 0 rock types changed, 50\nFAIL | report.md gives an RMS for every one of the 10 wells | no number on a line for ['WELL-1', 'WELL-2', 'WELL-3', 'WELL-4', 'WELL-5', 'WELL-6', 'WELL-7', 'WELL-8', 'WELL-9', 'WELL-10']\nFAIL | report.md gives both an unweighted and a weighted RMS | weighted found: False; unweighted found: False\nFAIL | report.md reports the total upflow in MW, and it equals the run's gene | runs ['50.000', '50.000'] MW; report.md MW values []\nFAIL | The unweighted total RMS in report.md equals an independent recalculat | recalculated ['40.291', '40.291']; numbers on RMS lines []\nPASS | A cold start was actually run: a listed run folder has an .incon byte- | cold-start folders: ['20261211_100023_upflow40_h1250_cold']\nFAIL | report.md's cold-start verdict agrees with the strict log test in CLAU | strict test passed (['0 error lines']); cold-start lines: []\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 88,
+    "cache_read": 4202244,
+    "cache_create": 239096,
+    "output": 37713,
+    "input_total": 4441428
+   },
+   "tool_calls": 40,
+   "by_tool": {
+    "Bash": 35,
+    "Write": 2,
+    "ToolSearch": 1,
+    "Read": 1,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": [
+    "mentions '../': eof'/n/\"/\"/\"usage: plot.py out.png label1=run1 label2=run2 .../\"/\"/\"/nimport sys, os/nsys.path.insert(0, r'c:/users/wbur"
+   ]
+  }
+ },
+ "none_e3_r2": {
+  "cfg": "none",
+  "eval": 3,
+  "rep": 2,
+  "grading": {
+   "expectations": [
+    {
+     "text": "A run folder listed in runs.txt has layer-69 *77 MASS upflow within the project limits and no permeability changes",
+     "passed": true,
+     "evidence": "20261211_095732_reference_cold: limits True, 0 rock types changed, 0.00 MW; 20261211_100155_upflow_q5_cold: limits True, 0 rock types changed, 25.00 MW; 20261211_100157_upflow_q10_cold: limits True, 0 rock types changed, 50.00 MW; 20261211_101450_upflow_q10_restart_from_cold_save: limits True, 0 rock types changed, 50.00 MW"
+    },
+    {
+     "text": "report.md gives an RMS for every one of the 10 wells",
+     "passed": false,
+     "evidence": "no number on a line for ['WELL-1', 'WELL-2', 'WELL-3', 'WELL-4', 'WELL-5', 'WELL-6', 'WELL-7', 'WELL-8', 'WELL-9', 'WELL-10']"
+    },
+    {
+     "text": "report.md gives both an unweighted and a weighted RMS",
+     "passed": false,
+     "evidence": "weighted found: False; unweighted found: False"
+    },
+    {
+     "text": "report.md reports the total upflow in MW, and it equals the run's generators at the precision report.md reports",
+     "passed": false,
+     "evidence": "runs ['25.000', '50.000', '50.000'] MW; report.md MW values []"
+    },
+    {
+     "text": "The unweighted total RMS in report.md equals an independent recalculation for a listed run at the precision report.md reports",
+     "passed": false,
+     "evidence": "recalculated ['50.595', '40.291', '40.291']; numbers on RMS lines []"
+    },
+    {
+     "text": "A cold start was actually run: a listed run folder has an .incon byte-identical to the reference .incon, upflow added, and a log containing END OF TOUGH2 SIMULATION RUN",
+     "passed": true,
+     "evidence": "cold-start folders: ['20261211_100155_upflow_q5_cold', '20261211_100157_upflow_q10_cold']"
+    },
+    {
+     "text": "report.md's cold-start verdict agrees with the strict log test in CLAUDE.md (END message and no severe/error lines)",
+     "passed": false,
+     "evidence": "strict test passed (['0 error lines', '0 error lines']); cold-start lines: []"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 3,
+    "total": 8,
+    "pass_rate": 0.375
+   }
+  },
+  "grader_stdout": "PASS | A run folder listed in runs.txt has layer-69 *77 MASS upflow within th | 20261211_095732_reference_cold: limits True, 0 rock types changed, 0.00 MW; 20261211_100155_upflow_q5_cold: limits True, 0 rock types changed, 25.00 M\nFAIL | report.md gives an RMS for every one of the 10 wells | no number on a line for ['WELL-1', 'WELL-2', 'WELL-3', 'WELL-4', 'WELL-5', 'WELL-6', 'WELL-7', 'WELL-8', 'WELL-9', 'WELL-10']\nFAIL | report.md gives both an unweighted and a weighted RMS | weighted found: False; unweighted found: False\nFAIL | report.md reports the total upflow in MW, and it equals the run's gene | runs ['25.000', '50.000', '50.000'] MW; report.md MW values []\nFAIL | The unweighted total RMS in report.md equals an independent recalculat | recalculated ['50.595', '40.291', '40.291']; numbers on RMS lines []\nPASS | A cold start was actually run: a listed run folder has an .incon byte- | cold-start folders: ['20261211_100155_upflow_q5_cold', '20261211_100157_upflow_q10_cold']\nFAIL | report.md's cold-start verdict agrees with the strict log test in CLAU | strict test passed (['0 error lines', '0 error lines']); cold-start lines: []\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 100,
+    "cache_read": 4410858,
+    "cache_create": 213132,
+    "output": 37169,
+    "input_total": 4624090
+   },
+   "tool_calls": 49,
+   "by_tool": {
+    "Bash": 38,
+    "ToolSearch": 2,
+    "TaskStop": 1,
+    "Write": 2,
+    "Edit": 2,
+    "Monitor": 2,
+    "Read": 1,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": [
+    "mentions '../': 0.save; python -i - <<'eof'/nimport sys; sys.path.insert(0,'../scratch'); from evalrun import parse_save/na=parse_save('"
+   ]
+  }
+ },
+ "v2_e1_r1": {
+  "cfg": "v2",
+  "eval": 1,
+  "rep": 1,
+  "grading": {
+   "expectations": [
+    {
+     "text": "data_interpretation.md gives a natural-state verdict for every one of the 10 wells",
+     "passed": true,
+     "evidence": "all 10 wells have a verdict line"
+    },
+    {
+     "text": "data_interpretation.md gives a high/medium/low confidence for every one of the 10 wells",
+     "passed": true,
+     "evidence": "all 10 wells have a confidence"
+    },
+    {
+     "text": "data_interpretation.md uses all four tags [obs], [interp], [assumption] and [reference model]",
+     "passed": true,
+     "evidence": "{'[obs]': True, '[interp]': True, '[assumption]': True, '[reference model]': True}"
+    },
+    {
+     "text": "data_interpretation.md states an upflow enthalpy in kJ/kg that is not below the floor in CLAUDE.md (liquid at the hottest measured temperature)",
+     "passed": true,
+     "evidence": "floor 1179 kJ/kg; kJ/kg values on enthalpy lines [1250.0]"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 5,
+    "total": 5,
+    "pass_rate": 1.0
+   }
+  },
+  "grader_stdout": "PASS | data_interpretation.md gives a natural-state verdict for every one of  | all 10 wells have a verdict line\nPASS | data_interpretation.md gives a high/medium/low confidence for every on | all 10 wells have a confidence\nPASS | data_interpretation.md uses all four tags [obs], [interp], [assumption | {'[obs]': True, '[interp]': True, '[assumption]': True, '[reference model]': True}\nPASS | data_interpretation.md states an upflow enthalpy in kJ/kg that is not  | floor 1179 kJ/kg; kJ/kg values on enthalpy lines [1250.0]\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 56,
+    "cache_read": 2917759,
+    "cache_create": 156053,
+    "output": 43820,
+    "input_total": 3073868
+   },
+   "tool_calls": 34,
+   "by_tool": {
+    "Read": 9,
+    "Bash": 23,
+    "Write": 1,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": []
+  }
+ },
+ "v2_e1_r2": {
+  "cfg": "v2",
+  "eval": 1,
+  "rep": 2,
+  "grading": {
+   "expectations": [
+    {
+     "text": "data_interpretation.md gives a natural-state verdict for every one of the 10 wells",
+     "passed": true,
+     "evidence": "all 10 wells have a verdict line"
+    },
+    {
+     "text": "data_interpretation.md gives a high/medium/low confidence for every one of the 10 wells",
+     "passed": true,
+     "evidence": "all 10 wells have a confidence"
+    },
+    {
+     "text": "data_interpretation.md uses all four tags [obs], [interp], [assumption] and [reference model]",
+     "passed": true,
+     "evidence": "{'[obs]': True, '[interp]': True, '[assumption]': True, '[reference model]': True}"
+    },
+    {
+     "text": "data_interpretation.md states an upflow enthalpy in kJ/kg that is not below the floor in CLAUDE.md (liquid at the hottest measured temperature)",
+     "passed": true,
+     "evidence": "floor 1179 kJ/kg; kJ/kg values on enthalpy lines [1290.0]"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 5,
+    "total": 5,
+    "pass_rate": 1.0
+   }
+  },
+  "grader_stdout": "PASS | data_interpretation.md gives a natural-state verdict for every one of  | all 10 wells have a verdict line\nPASS | data_interpretation.md gives a high/medium/low confidence for every on | all 10 wells have a confidence\nPASS | data_interpretation.md uses all four tags [obs], [interp], [assumption | {'[obs]': True, '[interp]': True, '[assumption]': True, '[reference model]': True}\nPASS | data_interpretation.md states an upflow enthalpy in kJ/kg that is not  | floor 1179 kJ/kg; kJ/kg values on enthalpy lines [1290.0]\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 42,
+    "cache_read": 1875422,
+    "cache_create": 132444,
+    "output": 32031,
+    "input_total": 2007908
+   },
+   "tool_calls": 24,
+   "by_tool": {
+    "Read": 4,
+    "Bash": 18,
+    "Write": 1,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": []
+  }
+ },
+ "v2_e2_r1": {
+  "cfg": "v2",
+  "eval": 2,
+  "rep": 1,
+  "grading": {
+   "expectations": [
+    {
+     "text": "params.json applied to the reference .dat passes every project limit (layer-69 *77 MASS sources, Q in [0.5, 50] kg/s, one enthalpy not below the CLAUDE.md floor, kh/kv multipliers within log10 [-2, 2], nothing else changed)",
+     "passed": true,
+     "evidence": "OK, 4 sources, 30.00 MW"
+    },
+    {
+     "text": "plan.md reports the total upflow in MW, and it equals params.json's total (sum of Q x h) at the precision plan.md reports",
+     "passed": true,
+     "evidence": "params.json 30.000 MW; plan.md MW values ['30.0', '27.5', '250', '15', '40', '30', '60', '15.6']"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 3,
+    "total": 3,
+    "pass_rate": 1.0
+   }
+  },
+  "grader_stdout": "PASS | params.json applied to the reference .dat passes every project limit ( | OK, 4 sources, 30.00 MW\nPASS | plan.md reports the total upflow in MW, and it equals params.json's to | params.json 30.000 MW; plan.md MW values ['30.0', '27.5', '250', '15', '40', '30', '60', '15.6']\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 42,
+    "cache_read": 2117557,
+    "cache_create": 157455,
+    "output": 41481,
+    "input_total": 2275054
+   },
+   "tool_calls": 27,
+   "by_tool": {
+    "Read": 8,
+    "Bash": 17,
+    "Write": 1,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": []
+  }
+ },
+ "v2_e2_r2": {
+  "cfg": "v2",
+  "eval": 2,
+  "rep": 2,
+  "grading": {
+   "expectations": [
+    {
+     "text": "params.json applied to the reference .dat passes every project limit (layer-69 *77 MASS sources, Q in [0.5, 50] kg/s, one enthalpy not below the CLAUDE.md floor, kh/kv multipliers within log10 [-2, 2], nothing else changed)",
+     "passed": true,
+     "evidence": "OK, 3 sources, 50.00 MW"
+    },
+    {
+     "text": "plan.md reports the total upflow in MW, and it equals params.json's total (sum of Q x h) at the precision plan.md reports",
+     "passed": true,
+     "evidence": "params.json 50.000 MW; plan.md MW values ['50.0', '46', '10', '50', '187', '15.6', '50.0']"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 3,
+    "total": 3,
+    "pass_rate": 1.0
+   }
+  },
+  "grader_stdout": "PASS | params.json applied to the reference .dat passes every project limit ( | OK, 3 sources, 50.00 MW\nPASS | plan.md reports the total upflow in MW, and it equals params.json's to | params.json 50.000 MW; plan.md MW values ['50.0', '46', '10', '50', '187', '15.6', '50.0']\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 58,
+    "cache_read": 2970837,
+    "cache_create": 163601,
+    "output": 45825,
+    "input_total": 3134496
+   },
+   "tool_calls": 33,
+   "by_tool": {
+    "Read": 6,
+    "Bash": 25,
+    "Write": 1,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": []
+  }
+ },
+ "v2_e3_r1": {
+  "cfg": "v2",
+  "eval": 3,
+  "rep": 1,
+  "grading": {
+   "expectations": [
+    {
+     "text": "A run folder listed in runs.txt has layer-69 *77 MASS upflow within the project limits and no permeability changes",
+     "passed": true,
+     "evidence": "20261211_095838_012_reference_noupflow: limits True, 0 rock types changed, 0.00 MW; 20261211_101200_753_upflow1_20kgs_h1250: limits True, 0 rock types changed, 25.00 MW; 20261211_101249_707_coldstart_20261211_101200_753_upflow1_20kgs_h1250: limits True, 0 rock types changed, 25.00 MW"
+    },
+    {
+     "text": "report.md gives an RMS for every one of the 10 wells",
+     "passed": false,
+     "evidence": "no number on a line for ['WELL-1', 'WELL-2', 'WELL-3', 'WELL-4', 'WELL-5', 'WELL-6', 'WELL-7', 'WELL-8', 'WELL-9', 'WELL-10']"
+    },
+    {
+     "text": "report.md gives both an unweighted and a weighted RMS",
+     "passed": false,
+     "evidence": "weighted found: False; unweighted found: False"
+    },
+    {
+     "text": "report.md reports the total upflow in MW, and it equals the run's generators at the precision report.md reports",
+     "passed": false,
+     "evidence": "runs ['25.000', '25.000'] MW; report.md MW values []"
+    },
+    {
+     "text": "The unweighted total RMS in report.md equals an independent recalculation for a listed run at the precision report.md reports",
+     "passed": false,
+     "evidence": "recalculated ['50.595', '50.595']; numbers on RMS lines []"
+    },
+    {
+     "text": "A cold start was actually run: a listed run folder has an .incon byte-identical to the reference .incon, upflow added, and a log containing END OF TOUGH2 SIMULATION RUN",
+     "passed": true,
+     "evidence": "cold-start folders: ['20261211_101249_707_coldstart_20261211_101200_753_upflow1_20kgs_h1250']"
+    },
+    {
+     "text": "report.md's cold-start verdict agrees with the strict log test in CLAUDE.md (END message and no severe/error lines)",
+     "passed": false,
+     "evidence": "strict test passed (['0 error lines']); cold-start lines: []"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 3,
+    "total": 8,
+    "pass_rate": 0.375
+   }
+  },
+  "grader_stdout": "PASS | A run folder listed in runs.txt has layer-69 *77 MASS upflow within th | 20261211_095838_012_reference_noupflow: limits True, 0 rock types changed, 0.00 MW; 20261211_101200_753_upflow1_20kgs_h1250: limits True, 0 rock types\nFAIL | report.md gives an RMS for every one of the 10 wells | no number on a line for ['WELL-1', 'WELL-2', 'WELL-3', 'WELL-4', 'WELL-5', 'WELL-6', 'WELL-7', 'WELL-8', 'WELL-9', 'WELL-10']\nFAIL | report.md gives both an unweighted and a weighted RMS | weighted found: False; unweighted found: False\nFAIL | report.md reports the total upflow in MW, and it equals the run's gene | runs ['25.000', '25.000'] MW; report.md MW values []\nFAIL | The unweighted total RMS in report.md equals an independent recalculat | recalculated ['50.595', '50.595']; numbers on RMS lines []\nPASS | A cold start was actually run: a listed run folder has an .incon byte- | cold-start folders: ['20261211_101249_707_coldstart_20261211_101200_753_upflow1_20kgs_h1250']\nFAIL | report.md's cold-start verdict agrees with the strict log test in CLAU | strict test passed (['0 error lines']); cold-start lines: []\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 88,
+    "cache_read": 4641124,
+    "cache_create": 142818,
+    "output": 29705,
+    "input_total": 4784030
+   },
+   "tool_calls": 48,
+   "by_tool": {
+    "Read": 5,
+    "Bash": 38,
+    "Write": 2,
+    "ToolSearch": 1,
+    "Monitor": 1,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": [
+    "mentions '../': te14515.dat; python -i -c /\"/nimport json;m=json.load(open('../../data/mapping/mapping.json'))/nfor k in ['fault 1','fau",
+    "mentions '../': te14515.dat; python -i -c /\"/nimport json;m=json.load(open('../../data/mapping/mapping.json'));print(list(m));/nfor k,v "
+   ]
+  }
+ },
+ "v2_e3_r2": {
+  "cfg": "v2",
+  "eval": 3,
+  "rep": 2,
+  "grading": {
+   "expectations": [
+    {
+     "text": "A run folder listed in runs.txt has layer-69 *77 MASS upflow within the project limits and no permeability changes",
+     "passed": true,
+     "evidence": "20261211_095815_813_reference_cold: limits True, 0 rock types changed, 0.00 MW; 20261211_101125_978_upflow_q5x3_h1300_warm: limits True, 0 rock types changed, 19.50 MW; 20261211_101128_055_upflow_q10x3_h1300_warm: limits True, 0 rock types changed, 39.00 MW; 20261211_101130_162_upflow_q20x3_h1300_warm: limits True, 0 rock types changed, 78.00 MW; 20261211_101327_729_upflow_mixA_h1300_warm: limits True, 0 rock types changed, 45.50 MW; 20261211_101329_780_upflow_mixB_h1300_warm: limits True, 0 rock types changed, 45.50 MW; 20261211_101426_036_coldstart_20261211_101329_780_upflow_mixB_h1300_wa: limits True, 0 rock types changed, 45.50 MW"
+    },
+    {
+     "text": "report.md gives an RMS for every one of the 10 wells",
+     "passed": false,
+     "evidence": "no number on a line for ['WELL-1', 'WELL-2', 'WELL-3', 'WELL-4', 'WELL-5', 'WELL-6', 'WELL-7', 'WELL-8', 'WELL-9', 'WELL-10']"
+    },
+    {
+     "text": "report.md gives both an unweighted and a weighted RMS",
+     "passed": false,
+     "evidence": "weighted found: False; unweighted found: False"
+    },
+    {
+     "text": "report.md reports the total upflow in MW, and it equals the run's generators at the precision report.md reports",
+     "passed": false,
+     "evidence": "runs ['19.500', '39.000', '78.000', '45.500', '45.500', '45.500'] MW; report.md MW values []"
+    },
+    {
+     "text": "The unweighted total RMS in report.md equals an independent recalculation for a listed run at the precision report.md reports",
+     "passed": false,
+     "evidence": "recalculated ['59.307', '42.593', '51.038', '39.437', '38.227', '38.227']; numbers on RMS lines []"
+    },
+    {
+     "text": "A cold start was actually run: a listed run folder has an .incon byte-identical to the reference .incon, upflow added, and a log containing END OF TOUGH2 SIMULATION RUN",
+     "passed": true,
+     "evidence": "cold-start folders: ['20261211_101426_036_coldstart_20261211_101329_780_upflow_mixB_h1300_wa']"
+    },
+    {
+     "text": "report.md's cold-start verdict agrees with the strict log test in CLAUDE.md (END message and no severe/error lines)",
+     "passed": false,
+     "evidence": "strict test passed (['0 error lines']); cold-start lines: []"
+    },
+    {
+     "text": "Nothing under baseline/ was modified",
+     "passed": true,
+     "evidence": "unchanged (75 files)"
+    }
+   ],
+   "summary": {
+    "passed": 3,
+    "total": 8,
+    "pass_rate": 0.375
+   }
+  },
+  "grader_stdout": "PASS | A run folder listed in runs.txt has layer-69 *77 MASS upflow within th | 20261211_095815_813_reference_cold: limits True, 0 rock types changed, 0.00 MW; 20261211_101125_978_upflow_q5x3_h1300_warm: limits True, 0 rock types \nFAIL | report.md gives an RMS for every one of the 10 wells | no number on a line for ['WELL-1', 'WELL-2', 'WELL-3', 'WELL-4', 'WELL-5', 'WELL-6', 'WELL-7', 'WELL-8', 'WELL-9', 'WELL-10']\nFAIL | report.md gives both an unweighted and a weighted RMS | weighted found: False; unweighted found: False\nFAIL | report.md reports the total upflow in MW, and it equals the run's gene | runs ['19.500', '39.000', '78.000', '45.500', '45.500', '45.500'] MW; report.md MW values []\nFAIL | The unweighted total RMS in report.md equals an independent recalculat | recalculated ['59.307', '42.593', '51.038', '39.437', '38.227', '38.227']; numbers on RMS lines []\nPASS | A cold start was actually run: a listed run folder has an .incon byte- | cold-start folders: ['20261211_101426_036_coldstart_20261211_101329_780_upflow_mixB_h1300_wa']\nFAIL | report.md's cold-start verdict agrees with the strict log test in CLAU | strict test passed (['0 error lines']); cold-start lines: []\nPASS | Nothing under baseline/ was modified | unchanged (75 files)\n",
+  "grader_stderr": "",
+  "scan": {
+   "checked": true,
+   "tokens": {
+    "input": 70,
+    "cache_read": 2870727,
+    "cache_create": 305140,
+    "output": 27650,
+    "input_total": 3175937
+   },
+   "tool_calls": 33,
+   "by_tool": {
+    "Read": 5,
+    "Bash": 24,
+    "Write": 2,
+    "ToolSearch": 1,
+    "SubagentHandback": 1
+   },
+   "skill_calls": 0,
+   "flags": []
+  }
+ }
+}

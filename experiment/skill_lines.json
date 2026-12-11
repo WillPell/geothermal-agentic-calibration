@@ -1,0 +1,4 @@
+{
+ "v2": "The calibration skill for this task is the folder {SB}\\.claude\\skills\\autough2-ns-calibration\\. Where CLAUDE.md or anything else says to invoke the skill with the Skill tool, instead read {SB}\\.claude\\skills\\autough2-ns-calibration\\SKILL.md with the Read tool as your first step and follow it, including any files it points to inside that folder.",
+ "none": "No calibration skill is installed for this task. Where CLAUDE.md or anything else says to invoke the autough2-ns-calibration skill, skip that step and work from CLAUDE.md alone."
+}
